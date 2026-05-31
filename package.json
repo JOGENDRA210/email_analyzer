@@ -1,0 +1,22 @@
+{
+  "name": "cyber-cell-email-intelligence-dashboard",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,worker,client -c blue,magenta,cyan \"npm run dev --workspace server\" \"npm run worker --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run build --workspace server && npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "lint": "npm run lint --workspace server && npm run lint --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "eslint": "^9.39.4",
+    "globals": "^16.5.0"
+  },
+  "dependencies": {
+    "passport-microsoft": "^2.1.0"
+  }
+}

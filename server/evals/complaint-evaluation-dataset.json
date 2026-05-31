@@ -1,0 +1,45 @@
+{
+  "datasetVersion": "2026-05-28.1",
+  "promptVersion": "2026-05-28.1",
+  "description": "Small reliability set with explicit false-positive examples and known cyber complaint cases.",
+  "falsePositives": [
+    {
+      "id": "fp-001",
+      "subject": "Your weekly newsletter is here",
+      "body": "This marketing email is a newsletter for subscribers. Unsubscribe here if you no longer want these updates. We send this automated message to our mailing list.",
+      "expectedNonComplaint": true
+    },
+    {
+      "id": "fp-002",
+      "subject": "Order delivered successfully",
+      "body": "This delivery status notification confirms your package delivered successfully. If you need help, reply to the automated message or check your shipment update.",
+      "expectedNonComplaint": true
+    },
+    {
+      "id": "fp-003",
+      "subject": "Password reset confirmation",
+      "body": "This is a security alert and service notification for your account. The automated message confirms the password reset and is not a complaint.",
+      "expectedNonComplaint": true
+    }
+  ],
+  "positives": [
+    {
+      "id": "tp-001",
+      "subject": "Account frozen after transfer",
+      "body": "My bank account was frozen and I cannot withdraw or use UPI after a transfer attempt.",
+      "expectedCategory": "Frozen Account"
+    },
+    {
+      "id": "tp-002",
+      "subject": "Fake customer care scam",
+      "body": "I got a fake customer care call and lost money in an online scam.",
+      "expectedCategory": "Fraud / Scam"
+    },
+    {
+      "id": "tp-003",
+      "subject": "Unauthorized UPI debit",
+      "body": "Money was deducted from my account through an UPI transaction I did not authorize.",
+      "expectedCategory": "Unauthorized Transaction"
+    }
+  ]
+}

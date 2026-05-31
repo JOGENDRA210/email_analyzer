@@ -1,0 +1,226 @@
+{
+  "Frozen Account": {
+    "english": [
+      "account frozen",
+      "account blocked",
+      "bank account locked",
+      "unable to access account",
+      "account restricted",
+      "debit freeze",
+      "wallet freeze"
+    ],
+    "hinglish": [
+      "account freeze ho gaya",
+      "mera account block ho gaya",
+      "bank ne account freeze kar diya",
+      "khata freeze ho gaya",
+      "account lock ho gaya",
+      "paisa hold par hai",
+      "account access nahi ho raha"
+    ],
+    "misspellings": [
+      "acount freeze",
+      "account freze",
+      "bank acount blocked",
+      "acount lock"
+    ]
+  },
+  "Fraud / Scam": {
+    "english": [
+      "I was cheated",
+      "online fraud",
+      "investment scam",
+      "loan app fraud",
+      "fake job scam",
+      "telegram scam",
+      "customer care fraud"
+    ],
+    "hinglish": [
+      "mere saath fraud hua",
+      "dhokha diya",
+      "mujhe thag liya",
+      "paise loot liye",
+      "online scam ho gaya",
+      "fake job ke naam par paise le liye",
+      "customer care banke fraud kiya"
+    ],
+    "regional": [
+      "thag liya",
+      "chuna laga diya",
+      "bewakoof bana diya",
+      "loot liya",
+      "dhokadhadi hui"
+    ],
+    "misspellings": [
+      "fruad",
+      "scamm",
+      "cheeted",
+      "fraund"
+    ]
+  },
+  "Phishing": {
+    "english": [
+      "fake link",
+      "fake website",
+      "fake banking link",
+      "fake bank link",
+      "fake kyc",
+      "suspicious link",
+      "credential theft",
+      "fake login page"
+    ],
+    "hinglish": [
+      "fake link bheja",
+      "link par click kar diya",
+      "fake website pe login kiya",
+      "kyc update karne bola",
+      "verification ke naam pe link bheja",
+      "bank link aaya tha"
+    ],
+    "citizen_style": [
+      "link khola aur account hack ho gaya",
+      "bank jaisa page tha",
+      "same bank website lag rahi thi",
+      "message me link aaya tha"
+    ],
+    "misspellings": [
+      "fishing attack",
+      "fising link",
+      "phising mail"
+    ]
+  },
+  "Unauthorized Transaction": {
+    "english": [
+      "money deducted",
+      "unknown transaction",
+      "unauthorized payment",
+      "amount debited",
+      "money stolen"
+    ],
+    "hinglish": [
+      "paise kat gaye",
+      "paise deduct ho gaye",
+      "account se paise ud gaye",
+      "bina bataye paise nikal gaye",
+      "apne aap transaction ho gaya",
+      "mere account se payment ho gayi"
+    ],
+    "regional": [
+      "paisa nikal gaya",
+      "paisa gayab ho gaya",
+      "khate se paise chale gaye"
+    ],
+    "misspellings": [
+      "transction",
+      "deducted amount",
+      "unauthorised transction"
+    ]
+  },
+  "Identity Theft": {
+    "english": [
+      "identity theft",
+      "fake profile",
+      "aadhaar misuse",
+      "pan misuse",
+      "impersonation"
+    ],
+    "hinglish": [
+      "mere naam se account khola",
+      "meri photo use ki",
+      "fake profile bana di",
+      "mera aadhaar use kiya",
+      "pan card misuse hua",
+      "mere documents ka galat istemal hua"
+    ],
+    "regional": [
+      "mera naam galat use hua",
+      "meri id use kar li",
+      "meri pehchan chura li"
+    ],
+    "misspellings": [
+      "identy theft",
+      "fake profle",
+      "impersnation"
+    ]
+  },
+  "Threatening / Extortion": {
+    "english": [
+      "blackmail",
+      "extortion",
+      "ransom",
+      "threatening message",
+      "threatening call"
+    ],
+    "hinglish": [
+      "blackmail kar raha hai",
+      "dhamki de raha hai",
+      "video leak karne ki dhamki",
+      "photo viral karne ki dhamki",
+      "paise mang raha hai",
+      "paise nahi diye to photo viral karega"
+    ],
+    "regional": [
+      "dara raha hai",
+      "jaan se marne ki dhamki",
+      "badnaam karne ki dhamki"
+    ],
+    "misspellings": [
+      "black mail",
+      "extorsion",
+      "thretening"
+    ]
+  },
+  "OTP Misuse": {
+    "english": [
+      "otp fraud",
+      "otp stolen",
+      "unauthorized otp",
+      "shared otp"
+    ],
+    "hinglish": [
+      "otp mang liya",
+      "otp bataya tha",
+      "otp share kar diya",
+      "otp ke through fraud hua",
+      "otp lekar paise nikal liye",
+      "bina request ke otp aaya"
+    ],
+    "citizen_style": [
+      "phone par otp poocha tha",
+      "otp batane ke baad paise kat gaye",
+      "verification code manga tha"
+    ],
+    "misspellings": [
+      "otp fruad",
+      "ottp",
+      "opt code"
+    ]
+  },
+  "Mobile SIM Block": {
+    "english": [
+      "sim blocked",
+      "sim deactivated",
+      "sim swap",
+      "duplicate sim"
+    ],
+    "hinglish": [
+      "sim band ho gaya",
+      "network nahi aa raha",
+      "sim deactivate ho gaya",
+      "mera sim kisi aur ne nikal liya",
+      "duplicate sim issue hua",
+      "sim swap kar diya"
+    ],
+    "regional": [
+      "number band ho gaya",
+      "network gayab ho gaya",
+      "tower nahi aa raha",
+      "sim chal nahi raha"
+    ],
+    "misspellings": [
+      "sim swapp",
+      "sim deactiveted",
+      "sim blok"
+    ]
+  }
+}

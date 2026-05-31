@@ -1,0 +1,8 @@
+subject,from,date,snippet,matchedCategory
+"Your account statement is ready","HDFC Bank <noreply@hdfcbank.com>","2026-05-29","Monthly statement available on the official portal. No action required.","Uncategorized"
+"OTP for login","State Bank of India <otp@sbi.co.in>","2026-05-29","Your one time password is 482911. Do not share it with anyone.","Uncategorized"
+"Fake banking link used to steal credentials","Fraud Desk <alerts@bank-security.example>","2026-05-29","I clicked a fake bank link and entered my password. After that money was deducted.","Phishing"
+"Mera account block ho gaya","Customer Support <support@example.com>","2026-05-29","Mera account block ho gaya, bank keh raha hai freeze. Main paise nahi nikal pa raha hoon.","Frozen Account"
+"Unauthorized UPI debit from my account","Payments Team <payments@example.com>","2026-05-29","There was an unauthorized UPI transaction from my account last night.","Unauthorized Transaction"
+"Blackmail message demanding money","Cyber Crime Cell <alerts@example.com>","2026-05-29","I am getting threatening calls to pay ransom or they will leak my data.","Threatening / Extortion"
+"SIM stopped working after fraud call","Telecom Support <service@example.com>","2026-05-29","My SIM suddenly stopped working after a fraud call and I have no network now.","Mobile SIM Block"

@@ -1,0 +1,10 @@
+subject,from,date,snippet,matchedCategory
+"Promotion from store","Store News <promo@example.com>","2026-05-29","Weekly deals and offers. Unsubscribe here.","Uncategorized"
+"Bank statement ready","HDFC Bank <noreply@hdfcbank.com>","2026-05-29","Your monthly statement is ready on the official portal.","Uncategorized"
+"Account freeze ho gaya","Customer Support <help@example.com>","2026-05-29","Mera account freeze ho gaya hai aur main paise nikal nahi pa raha hoon.","Frozen Account"
+"Fake link bheja tha","Fraud Desk <alerts@example.com>","2026-05-29","I clicked a fake bank link and entered my password.","Phishing"
+"Money deducted by unknown transaction","Payments Team <pay@example.com>","2026-05-29","There was an unknown transaction and money was deducted.","Unauthorized Transaction"
+"Fake profile using my name","Social Media <abuse@example.com>","2026-05-29","Someone created a fake profile using my name and photos.","Identity Theft"
+"Dhamki de raha hai","Cyber Crime <report@example.com>","2026-05-29","A person is threatening me and asking for money.","Threatening / Extortion"
+"OTP fraud happened","Bank Security <otp@example.com>","2026-05-29","OTP misuse led to an unauthorized login.","OTP Misuse"
+"No network after SIM swap","Telco <care@example.com>","2026-05-29","My SIM stopped working after a SIM swap.","Mobile SIM Block"

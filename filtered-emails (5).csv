@@ -1,0 +1,10 @@
+subject,from,date,snippet,matchedCategory
+"Newsletter from service","No Reply <news@example.com>","2026-05-29","You are receiving this because you subscribed.","Uncategorized"
+"Fake banking page login attempt","Fraud Alert <alerts@example.com>","2026-05-29","I logged into a fake website that looked like my bank.","Phishing"
+"Loan app cheated me","Victim <user@example.com>","2026-05-29","I was cheated by a fake loan app.","Fraud / Scam"
+"Account on hold","Branch Support <support@example.com>","2026-05-29","My account is on hold and I cannot access funds.","Frozen Account"
+"Unauthorized payment from card","Cards Team <cards@example.com>","2026-05-29","An amount was debited without my permission.","Unauthorized Transaction"
+"My Aadhaar misused","Complaint <case@example.com>","2026-05-29","Someone opened a service in my name using Aadhaar.","Identity Theft"
+"Video leak threat","Helpdesk <help@example.com>","2026-05-29","I am receiving blackmail and leak threats.","Threatening / Extortion"
+"OTP stolen by caller","Bank <security@example.com>","2026-05-29","A caller asked for OTP and then used it.","OTP Misuse"
+"SIM deactivated suddenly","Telecom <care@example.com>","2026-05-29","My SIM deactivated and network disappeared.","Mobile SIM Block"

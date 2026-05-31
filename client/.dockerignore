@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env.example
+.env
+README.md
+.DS_Store
+dist
+build
+coverage
+.eslintignore
+.prettierignore
+*.md
+vite.config.js

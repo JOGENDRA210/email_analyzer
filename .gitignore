@@ -1,0 +1,15 @@
+node_modules
+dist
+.cache
+.env
+server/.env
+client/.env
+.DS_Store
+coverage
+logs
+server/logs
+
+# Local secret environment files
+.env.local
+.env.*.local
+*.local

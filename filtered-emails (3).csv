@@ -1,0 +1,9 @@
+subject,from,date,snippet,matchedCategory
+"Account locked due to suspicious activity","Axis Bank <alerts@axisbank.com>","2026-05-29","Your account is temporarily locked. Please visit branch for verification.","Frozen Account"
+"Fake job offer scam","Recruitment Team <jobs@example.com>","2026-05-29","I paid money for a fake job and the recruiter disappeared.","Fraud / Scam"
+"KYC update link is fake","Security Team <security@example.com>","2026-05-29","I clicked a fake KYC link and entered my details on a fake website.","Phishing"
+"UPI payment made without permission","Payments <payments@example.com>","2026-05-29","An unauthorized UPI transaction happened from my account last night.","Unauthorized Transaction"
+"Identity misused for loan account","Loan Desk <loan@example.com>","2026-05-29","A loan account was opened using my Aadhaar and PAN without my permission.","Identity Theft"
+"Blackmail over private photos","Cyber Cell <help@example.com>","2026-05-29","Someone is blackmailing me and demanding money.","Threatening / Extortion"
+"OTP shared by mistake","Bank Alerts <otp@example.com>","2026-05-29","I shared an OTP and then money was deducted from my account.","OTP Misuse"
+"SIM swapped without permission","Telecom <support@example.com>","2026-05-29","My SIM was swapped and I have no network now.","Mobile SIM Block"
