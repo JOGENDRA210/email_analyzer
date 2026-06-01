@@ -1,14 +1,20 @@
+import '../loadEnv.js';
 import axios from 'axios';
-import ollamaPrompt, { systemPrompt, buildUserPrompt, cleanEmail, complaintClassifierSystem } from './ollamaPrompt.js';
+import ollamaPrompt, { systemPrompt, cleanEmail, complaintClassifierSystem } from './ollamaPrompt.js';
 import { collectKeywordHits, getRankedCategoryScores, normalizeCategory } from './keywords.js';
+import { selectComplaintFewShotExamples } from './complaintTrainingData.js';
 
-// Normalize OLLAMA URLs: accept either a base host (http://host:port) or a full API path
-const rawOllama = process.env.OLLAMA_URL || 'http://localhost:11434';
-const ollamaBase = String(rawOllama).replace(/\/api\/.+$/, '').replace(/\/$/, '');
+// Normalize OLLAMA URLs: accept either a base host (http://host:port) or a full API path.
+// Default to 127.0.0.1 instead of localhost to avoid IPv6 resolution issues on Windows.
+function resolveOllamaBaseUrl(rawValue) {
+  const value = String(rawValue || 'http://127.0.0.1:11434').trim();
+  return value.replace(/\/api\/.+$/, '').replace(/\/$/, '');
+}
+
+const ollamaBase = resolveOllamaBaseUrl(process.env.OLLAMA_URL);
 const OLLAMA_URL = String(process.env.OLLAMA_URL || `${ollamaBase}/api/generate`).replace(/\/$/, '');
 // Prefer the newer Ollama embed endpoint `/api/embed`.
-const rawEmbed = process.env.OLLAMA_EMBEDDINGS_URL || '';
-const OLLAMA_EMBEDDINGS_URL = (rawEmbed ? String(rawEmbed) : `${ollamaBase}/api/embed`).replace(/\/$/, '');
+const OLLAMA_EMBEDDINGS_URL = String(process.env.OLLAMA_EMBEDDINGS_URL || `${ollamaBase}/api/embed`).replace(/\/$/, '');
 const DEFAULT_MODEL = process.env.OLLAMA_MODEL || 'qwen2.5:7b';
 const DEFAULT_EMBEDDING_MODEL = process.env.OLLAMA_EMBEDDING_MODEL || 'nomic-embed-text';
 const TARGET_CATEGORIES = [
@@ -114,9 +120,20 @@ async function sendOllamaRequestWithRetries(requestUrl, payload, { maxAttempts =
 export async function classifyText(rawText, subject = '(no subject)', preCalculatedCandidates = null) {
   const cleaned = cleanEmail(rawText || '');
   const rankedCandidates = preCalculatedCandidates || getRankedCategoryScores(cleaned, 3);
+  let fewShotExamples = [];
+
+  try {
+    fewShotExamples = await selectComplaintFewShotExamples({
+      subject,
+      bodyText: cleaned,
+      limit: Math.max(0, Number(process.env.COMPLAINT_FEW_SHOT_LIMIT || 3))
+    });
+  } catch (error) {
+    console.warn('Unable to load complaint CSV examples for few-shot prompting:', error && error.message ? error.message : error);
+  }
 
   // Build a user prompt using cleaned body; use a placeholder subject since worker sends combined snippet+body
-  const userPrompt = buildUserPrompt(subject, cleaned, rankedCandidates);
+  const userPrompt = ollamaPrompt.buildUserPrompt(subject, cleaned, rankedCandidates, fewShotExamples);
 
   // Default fallback using keyword hits
   function fallbackFromKeywords() {
@@ -135,7 +152,8 @@ export async function classifyText(rawText, subject = '(no subject)', preCalcula
       categories,
       confidence,
       summary,
-      needsManualReview: categories.length === 0 || topScore < 10
+      needsManualReview: categories.length === 0 || topScore < 10,
+      inferenceSource: 'keyword-fallback'
     };
   }
 
@@ -145,7 +163,7 @@ export async function classifyText(rawText, subject = '(no subject)', preCalcula
       const complaintPayload = {
         model: DEFAULT_MODEL,
         system: complaintClassifierSystem || ollamaPrompt.complaintClassifierSystem,
-        prompt: ollamaPrompt.buildComplaintClassifierPrompt(subject, cleaned),
+        prompt: ollamaPrompt.buildComplaintClassifierPrompt(subject, cleaned, fewShotExamples),
         stream: false,
         format: 'json'
       };
@@ -174,7 +192,8 @@ export async function classifyText(rawText, subject = '(no subject)', preCalcula
             categories: normalizedPrimary ? [normalizedPrimary] : [],
             confidence: Math.max(0, Math.min(100, confidenceC || 60)),
             summary: complaintParsed.summary || (cleaned.length > 240 ? cleaned.slice(0, 237) + '...' : cleaned),
-            needsManualReview: false
+            needsManualReview: false,
+            inferenceSource: 'ollama'
           };
         }
       }
@@ -250,7 +269,8 @@ export async function classifyText(rawText, subject = '(no subject)', preCalcula
       categories: [...new Set([primaryCategory, ...normalizedCategories].filter((category) => TARGET_CATEGORIES.includes(category)))],
       confidence,
       summary: summary || (cleaned.length > 240 ? cleaned.slice(0, 237) + '...' : cleaned),
-      needsManualReview: primaryCategory === 'MANUAL_REVIEW' || parsed.needsManualReview || parsed.needs_manual_review || topScore < 10
+      needsManualReview: primaryCategory === 'MANUAL_REVIEW' || parsed.needsManualReview || parsed.needs_manual_review || topScore < 10,
+      inferenceSource: 'ollama'
     };
   } catch (e) {
     // on any failure, fallback to keyword engine

@@ -230,12 +230,29 @@ Return ONLY this JSON:
 }
 `;
 
-export function buildUserPrompt(subject, cleanedEmailBody, candidateCategories = []) {
+function renderFewShotExamples(fewShotExamples = []) {
+  if (!Array.isArray(fewShotExamples) || fewShotExamples.length === 0) {
+    return '';
+  }
+
+  return `\n\nRelevant labeled examples from cyber_complaints_demo.csv:\n${fewShotExamples.map((example, index) => {
+    const summary = example.summary || (example.body && example.body.length > 120 ? `${example.body.slice(0, 117)}...` : example.body) || example.subject || '';
+    return `${index + 1}.\nSubject: ${example.subject || ''}\nBody: ${example.body || ''}\nOutput:\n${JSON.stringify({
+      primary_category: example.label || 'Non Complaint',
+      secondary_category: '',
+      confidence: 90,
+      summary
+    })}`;
+  }).join('\n\n')}`;
+}
+
+export function buildUserPrompt(subject, cleanedEmailBody, candidateCategories = [], fewShotExamples = []) {
   const topCandidates = Array.isArray(candidateCategories) && candidateCategories.length > 0
     ? `\n\nTop Possible Categories:\n${candidateCategories.map((item, index) => `${index + 1}. ${item.category} (${item.score})`).join('\n')}\n\nChoose the single best category from the list above if it applies.`
     : '';
+  const examplesBlock = renderFewShotExamples(fewShotExamples);
 
-  return `Complaint Email:\n\nSubject:\n${subject}\n\nBody:\n${cleanedEmailBody}${topCandidates}`;
+  return `Complaint Email:${examplesBlock}\n\nSubject:\n${subject}\n\nBody:\n${cleanedEmailBody}${topCandidates}`;
 }
 
 // Compute top keyword matches from LOADED_KEYWORDS
@@ -396,7 +413,7 @@ Output:
 {"primary_category":"Frozen Account","secondary_category":"","confidence":88,"summary":"Account blocked/frozen; user cannot withdraw funds."}
 `;
 
-export function buildComplaintClassifierPrompt(subject, cleanedEmailBody) {
+export function buildComplaintClassifierPrompt(subject, cleanedEmailBody, fewShotExamples = []) {
   const normSubject = normalizeText(String(subject || ''));
   const normBody = normalizeText(String(cleanedEmailBody || ''));
   const combined = `${normSubject} \n ${normBody}`.trim();
@@ -406,7 +423,9 @@ export function buildComplaintClassifierPrompt(subject, cleanedEmailBody) {
     ? `\n\nTop matching keywords (from keywords.json):\n${topMatches.map((t, i) => `${i + 1}. ${t.category}: ${t.matches.join(', ')} (${t.score})`).join('\n')}`
     : '';
 
-  return `Complaint Email:\n\nSubject:\n${normSubject}\n\nBody:\n${normBody}${topMatchesText}\n\nRespond with the single JSON object only (no explanation).`;
+  const examplesBlock = renderFewShotExamples(fewShotExamples);
+
+  return `Complaint Email:${examplesBlock}\n\nSubject:\n${normSubject}\n\nBody:\n${normBody}${topMatchesText}\n\nRespond with the single JSON object only (no explanation).`;
 }
 
 export function cleanEmail(text) {
@@ -467,6 +486,7 @@ export default {
   PROMPT_VERSION,
   systemPrompt,
   buildUserPrompt,
+  buildComplaintClassifierPrompt,
   cleanEmail,
   normalizeText
 };

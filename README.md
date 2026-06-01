@@ -265,6 +265,28 @@ See [E2E_VALIDATION.md](./E2E_VALIDATION.md) for:
 - Security checks
 - Docker deployment verification
 
+### Complaint CSV Evaluation
+
+If you have a labeled complaint CSV such as [cyber_complaints_demo.csv](./cyber_complaints_demo.csv), you can benchmark the current keyword baseline against the CSV-backed Ollama few-shot prompt:
+
+```bash
+cd server
+npm run eval:complaints
+```
+
+The script writes a JSON report to `server/logs/complaint-eval-report.json` with overall accuracy, per-label accuracy, and the baseline-vs-Ollama delta.
+
+### Train/Test Split Benchmark
+
+To run a supervised 70/30 train-test evaluation on the labeled complaint CSV and report accuracy plus precision:
+
+```bash
+cd server
+npm run train:test:complaints
+```
+
+This writes `server/logs/complaint-train-test-report.json` and prints the accuracy, macro precision, and weighted precision to the terminal.
+
 ## Troubleshooting
 
 ### "Gmail API has not been used in project"

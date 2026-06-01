@@ -7,6 +7,8 @@
     "start": "node server.js",
     "worker": "node worker/classificationQueueWorker.js",
     "test:prompt": "node tests/promptReliability.test.js",
+    "eval:complaints": "node scripts/evaluateComplaintCsv.js",
+    "train:test:complaints": "node scripts/trainComplaintClassifier.js",
     "build": "node -e \"console.log('server has no build step')\"",
     "lint": "eslint . --ext js"
   },
